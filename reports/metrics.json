@@ -1,0 +1,363 @@
+{
+  "hardware": {
+    "cpu": "Apple M4",
+    "arch": "arm64",
+    "os": "Darwin",
+    "python": "3.12.16",
+    "opencv": "4.14.0",
+    "numpy": "2.5.5",
+    "sklearn": "1.10.0"
+  },
+  "training": {
+    "train_seed": 101,
+    "validation_seed": 202,
+    "train_per_class": 180,
+    "validation_per_class": 60,
+    "selected": "Random forest",
+    "validation": {
+      "Logistic regression": {
+        "accuracy": 0.9944444444444445,
+        "macro_f1": 0.9944440586151817
+      },
+      "SVM (RBF)": {
+        "accuracy": 0.9944444444444445,
+        "macro_f1": 0.9944440586151817
+      },
+      "Random forest": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    },
+    "seconds": 0.47025749999738764
+  },
+  "classification": {
+    "seed": 303,
+    "per_class": 120,
+    "labels": [
+      "Bolt",
+      "Washer",
+      "Hex nut"
+    ],
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "confusion_matrix": [
+      [
+        120,
+        0,
+        0
+      ],
+      [
+        0,
+        120,
+        0
+      ],
+      [
+        0,
+        0,
+        120
+      ]
+    ]
+  },
+  "video": {
+    "width": 800,
+    "height": 448,
+    "fps": 24,
+    "frames_per_clip": 168,
+    "codec": "H.264",
+    "line": 0.55,
+    "tolerance_s": 0.2
+  },
+  "scenarios": {
+    "clean": {
+      "clips": [
+        {
+          "seed": 9001,
+          "reference": 24,
+          "baseline": {
+            "predicted": 24,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 2048,
+            "seconds": 0.31752571601828095
+          },
+          "predictive": {
+            "predicted": 24,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 2048,
+            "seconds": 0.3423792179382872
+          }
+        },
+        {
+          "seed": 9002,
+          "reference": 18,
+          "baseline": {
+            "predicted": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 1979,
+            "seconds": 0.3178025729866931
+          },
+          "predictive": {
+            "predicted": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 1979,
+            "seconds": 0.3420320300065214
+          }
+        },
+        {
+          "seed": 9003,
+          "reference": 23,
+          "baseline": {
+            "predicted": 22,
+            "tp": 22,
+            "fp": 0,
+            "fn": 1,
+            "id_switches": 0,
+            "matched_boxes": 1947,
+            "seconds": 0.31938137380348053
+          },
+          "predictive": {
+            "predicted": 22,
+            "tp": 22,
+            "fp": 0,
+            "fn": 1,
+            "id_switches": 0,
+            "matched_boxes": 1947,
+            "seconds": 0.3431871729262639
+          }
+        },
+        {
+          "seed": 9004,
+          "reference": 24,
+          "baseline": {
+            "predicted": 23,
+            "tp": 23,
+            "fp": 0,
+            "fn": 1,
+            "id_switches": 0,
+            "matched_boxes": 2002,
+            "seconds": 0.31796841209870763
+          },
+          "predictive": {
+            "predicted": 23,
+            "tp": 23,
+            "fp": 0,
+            "fn": 1,
+            "id_switches": 0,
+            "matched_boxes": 2002,
+            "seconds": 0.34247045920346864
+          }
+        },
+        {
+          "seed": 9005,
+          "reference": 21,
+          "baseline": {
+            "predicted": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 1949,
+            "seconds": 0.31765962997451425
+          },
+          "predictive": {
+            "predicted": 21,
+            "tp": 21,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 1949,
+            "seconds": 0.3414359339803923
+          }
+        }
+      ],
+      "baseline": {
+        "predicted": 108,
+        "tp": 108,
+        "fp": 0,
+        "fn": 2,
+        "id_switches": 0,
+        "matched_boxes": 9925,
+        "seconds": 1.5903377048816765,
+        "precision": 1.0,
+        "recall": 0.9818181818181818,
+        "f1": 0.9908256880733946,
+        "mae": 0.4,
+        "processing_fps": 528.1897029929862,
+        "latency_ms": 1.8932591724781862
+      },
+      "predictive": {
+        "predicted": 108,
+        "tp": 108,
+        "fp": 0,
+        "fn": 2,
+        "id_switches": 0,
+        "matched_boxes": 9925,
+        "seconds": 1.7115048140549334,
+        "precision": 1.0,
+        "recall": 0.9818181818181818,
+        "f1": 0.9908256880733946,
+        "mae": 0.4,
+        "processing_fps": 490.79616551580375,
+        "latency_ms": 2.0375057310177778
+      }
+    },
+    "challenge": {
+      "clips": [
+        {
+          "seed": 9006,
+          "reference": 24,
+          "baseline": {
+            "predicted": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 6,
+            "id_switches": 12,
+            "matched_boxes": 1965,
+            "seconds": 0.3318382060388103
+          },
+          "predictive": {
+            "predicted": 24,
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 1968,
+            "seconds": 0.3575000780838309
+          }
+        },
+        {
+          "seed": 9007,
+          "reference": 23,
+          "baseline": {
+            "predicted": 18,
+            "tp": 18,
+            "fp": 0,
+            "fn": 5,
+            "id_switches": 8,
+            "matched_boxes": 1997,
+            "seconds": 0.33994141705625225
+          },
+          "predictive": {
+            "predicted": 23,
+            "tp": 23,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 1997,
+            "seconds": 0.3658776220108848
+          }
+        },
+        {
+          "seed": 9008,
+          "reference": 24,
+          "baseline": {
+            "predicted": 17,
+            "tp": 17,
+            "fp": 0,
+            "fn": 7,
+            "id_switches": 11,
+            "matched_boxes": 2018,
+            "seconds": 0.33643997498438694
+          },
+          "predictive": {
+            "predicted": 24,
+            "tp": 23,
+            "fp": 1,
+            "fn": 1,
+            "id_switches": 0,
+            "matched_boxes": 2023,
+            "seconds": 0.36260650704207364
+          }
+        },
+        {
+          "seed": 9009,
+          "reference": 20,
+          "baseline": {
+            "predicted": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 5,
+            "id_switches": 9,
+            "matched_boxes": 1883,
+            "seconds": 0.33672338497126475
+          },
+          "predictive": {
+            "predicted": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 1883,
+            "seconds": 0.3607923759991536
+          }
+        },
+        {
+          "seed": 9010,
+          "reference": 22,
+          "baseline": {
+            "predicted": 17,
+            "tp": 17,
+            "fp": 0,
+            "fn": 5,
+            "id_switches": 11,
+            "matched_boxes": 1988,
+            "seconds": 0.3394056189863477
+          },
+          "predictive": {
+            "predicted": 22,
+            "tp": 22,
+            "fp": 0,
+            "fn": 0,
+            "id_switches": 0,
+            "matched_boxes": 1989,
+            "seconds": 0.36506154309608974
+          }
+        }
+      ],
+      "baseline": {
+        "predicted": 85,
+        "tp": 85,
+        "fp": 0,
+        "fn": 28,
+        "id_switches": 51,
+        "matched_boxes": 9851,
+        "seconds": 1.684348602037062,
+        "precision": 1.0,
+        "recall": 0.7522123893805309,
+        "f1": 0.8585858585858586,
+        "mae": 5.6,
+        "processing_fps": 498.7091146002073,
+        "latency_ms": 2.0051769071869785
+      },
+      "predictive": {
+        "predicted": 113,
+        "tp": 112,
+        "fp": 1,
+        "fn": 1,
+        "id_switches": 0,
+        "matched_boxes": 9860,
+        "seconds": 1.8118381262320327,
+        "precision": 0.9911504424778761,
+        "recall": 0.9911504424778761,
+        "f1": 0.9911504424778761,
+        "mae": 0.0,
+        "processing_fps": 463.6175758961955,
+        "latency_ms": 2.1569501502762294
+      }
+    }
+  },
+  "wall_seconds": 12.10461037499772
+}
