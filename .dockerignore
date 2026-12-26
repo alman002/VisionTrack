@@ -1,0 +1,16 @@
+**
+!.streamlit/
+!.streamlit/config.toml
+!app.py
+!dashboard.py
+!visiontrack/
+!visiontrack/*.py
+!reports/
+!reports/metrics.json
+!assets/
+!assets/preview.jpg
+!pyproject.toml
+!uv.lock
+**/__pycache__
+**/*.pyc
+**/secrets.toml

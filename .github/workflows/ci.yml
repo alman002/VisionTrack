@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv python install 3.12
+      - run: uv sync --locked
+      - run: uv run --frozen ruff check .
+      - run: uv run --frozen ruff format --check .
+      - run: uv run --frozen pytest -q
+      - run: uv run --frozen python -m visiontrack.evaluate --smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-smoke
+          path: |
+            artifacts/smoke/metrics.json
+            artifacts/smoke/comparison.md
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t visiontrack:test .
+      - run: docker run --rm visiontrack:test python -m visiontrack.demo
+      - name: Verify dashboard health
+        run: |
+          docker run -d --name vt -p 127.0.0.1:8501:8501 visiontrack:test
+          trap 'docker logs vt; docker rm -f vt' EXIT
+          curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8501/_stcore/health
