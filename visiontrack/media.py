@@ -31,6 +31,8 @@ def _size(width: int, height: int) -> None:
 def _decode(
     container: av.container.InputContainer, stream: av.video.stream.VideoStream, fps: float
 ) -> Iterator[np.ndarray]:
+    # PyAV can update stream dimensions while decoding. Keep the original size.
+    size = stream.width, stream.height
     start = None
     count = 0
     for i, frame in enumerate(container.decode(stream)):
@@ -40,11 +42,11 @@ def _decode(
         if frame.is_corrupt:
             raise VideoError("A damaged frame was found.")
         _size(frame.width, frame.height)
-        if (frame.width, frame.height) != (stream.width, stream.height):
+        if (frame.width, frame.height) != size:
             raise VideoError("Frame size must stay constant.")
         if frame.time is not None:
             if start is None:
-                start = frame.time
+                start = frame.time - i / fps
             if abs(frame.time - start - i / fps) > 0.5 / fps + 0.002:
                 raise VideoError("Use a constant frame rate video.")
         if count / fps > MAX_DURATION + 0.001:

@@ -12,6 +12,7 @@ from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
+from visiontrack.media import VideoError
 from visiontrack.types import Detection
 
 TRAIN_SEED, VALIDATION_SEED = 101, 202
@@ -111,7 +112,7 @@ def detect(
     contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     boxes = sorted(cv2.boundingRect(c) for c in contours if cv2.contourArea(c) >= min_area)
     if len(boxes) > MAX_DETECTIONS:
-        raise ValueError(
+        raise VideoError(
             f"More than {MAX_DETECTIONS} components in one frame. Raise the minimum area "
             "or adjust the brightness threshold."
         )

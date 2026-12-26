@@ -123,6 +123,8 @@ The image runs as an unprivileged user. GitHub Actions runs Linux tests, an end-
 | [vision.py](visiontrack/vision.py), [tracking.py](visiontrack/tracking.py) | Detection, supervised learning, motion and counting |
 | [evaluate.py](visiontrack/evaluate.py), [metrics.py](visiontrack/metrics.py) | Independent tests against reference boxes and events |
 | [tests/](tests) | Unit, codec, tracking, integration and dashboard checks |
+| [Model card](docs/MODEL_CARD.md) | Data splits, evaluation, intended use and failure modes |
+| [Architecture](docs/ARCHITECTURE.md) | Inference, tracking, data boundaries and extension points |
 | [Учебное руководство](docs/LEARNING_GUIDE_RU.md) | Russian beginner guide, ten exercises and a 14-day roadmap |
 
 ## Deployment limits

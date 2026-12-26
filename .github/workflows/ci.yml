@@ -43,4 +43,4 @@ jobs:
         run: |
           docker run -d --name vt -p 127.0.0.1:8501:8501 visiontrack:test
           trap 'docker logs vt; docker rm -f vt' EXIT
-          curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8501/_stcore/health
+          curl --fail --retry 20 --retry-all-errors --retry-delay 1 --max-time 4 http://127.0.0.1:8501/_stcore/health

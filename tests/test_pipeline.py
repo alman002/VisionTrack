@@ -4,6 +4,7 @@ import csv
 import io
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import av
 import cv2
@@ -135,3 +136,26 @@ def test_reproducible_end_to_end(model, tmp_path: Path):
         first[mode].pop("seconds")
         second[mode].pop("seconds")
     assert first == second
+
+
+def test_reject_resolution_change_even_when_stream_metadata_updates():
+    from visiontrack.media import _decode
+
+    stream = SimpleNamespace(width=128, height=96, frames=2)
+
+    def decode(stream):
+        yield av.VideoFrame(128, 96, "bgr24")
+        stream.width = 160
+        yield av.VideoFrame(160, 96, "bgr24")
+
+    with pytest.raises(VideoError, match="constant"):
+        list(_decode(SimpleNamespace(decode=decode), stream, 24))
+
+
+def test_clutter_reports_actionable_error(model):
+    block = np.zeros((32, 32, 3), np.uint8)
+    block[6:26, 6:26] = 255
+    with Encoder(24) as encoder:
+        encoder.write(np.tile(block, (12, 12, 1)))
+    with pytest.raises(VideoError, match="components"):
+        process(model, Config(), encoder.buffer.getvalue(), "clutter.mp4")
